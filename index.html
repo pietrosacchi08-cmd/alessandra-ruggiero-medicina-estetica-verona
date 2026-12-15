@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IL TUO CENTRO — Estetica Avanzata & Rimodellamento</title>
-  
+  <title>Dott.ssa Alessandra Ruggiero — Medicina Estetica e Dermatologia · Verona</title>
+  <meta name="description" content="Studio della Dott.ssa Alessandra Ruggiero, Medicina Estetica e Dermatologia a Verona, Corso Porta Nuova 3. Visite su appuntamento: dermatologia, medicina estetica, filler, botulino, vitamine, aminoacidi, carbossiterapia, agopuntura estetica, omotossicologia e medicina biologica." />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta property="og:title" content="Dott.ssa Alessandra Ruggiero — Medicina Estetica e Dermatologia · Verona" />
+  <meta property="og:description" content="Medicina estetica e dermatologia a Verona, Corso Porta Nuova 3. Valutazione clinica, percorsi personalizzati, ricevimento su appuntamento." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="hero-studio-verona.png" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Cormorant Garamond (Editoriale Lusso) & Plus Jakarta Sans (Pulizia Clinica) -->
+
+  <!-- Google Fonts: Cormorant Garamond (editoriale) & Plus Jakarta Sans (pulizia clinica) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome per icone pulite -->
+
+  <!-- FontAwesome per icone lineari -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -24,6 +30,7 @@
             ivory: '#FAF8F5',
             alabaster: '#F3EFEA',
             obsidian: '#18181B',
+            graphite: '#3F3F46',
             champagne: '#C5A059',
             champagneDark: '#A8843E',
             waGreen: '#128C7E',
@@ -46,620 +53,993 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .hero-frame {
-      will-change: width, height, border-radius, transform;
-      transform: translateZ(0);
+    /* Rivelazione morbida in scroll (attiva solo se il JS è disponibile) */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease-out, transform .7s ease-out;
+    }
+    .js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    .hero-img {
-      will-change: transform, filter;
-      transform: translateZ(0);
+    .goal-btn.active {
+      border-color: #C5A059;
+      background-color: rgba(255,255,255,0.16);
     }
 
-    .hero-overlay-text {
-      will-change: opacity, transform;
-    }
-
-    /* Layer DOPO rivelato esclusivamente dallo scroll verticale */
-    #after-layer {
-      will-change: clip-path;
-      clip-path: inset(0 100% 0 0);
-    }
-
-    /* Sottile lama di luce oro champagne (nessuna freccia, nessuna maniglia) */
-    #split-line {
-      will-change: left, opacity;
-      left: 0%;
-    }
-
-    /* Animazione shimmer orizzontale al posto delle frecce dello scroll */
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(260%); }
-    }
-    .animate-shimmer-line {
-      animation: shimmerSweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
+    .hairline { background-image: linear-gradient(90deg, transparent, #C5A059, transparent); }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Dott.ssa Alessandra Ruggiero",
+    "description": "Medicina Estetica e Dermatologia a Verona.",
+    "medicalSpecialty": ["Dermatology", "PlasticSurgery"],
+    "telephone": "+393496103844",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Corso Porta Nuova, 3",
+      "postalCode": "37121",
+      "addressLocality": "Verona",
+      "addressRegion": "VR",
+      "addressCountry": "IT"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="font-sans selection:bg-champagne/30 selection:text-obsidian pb-24 md:pb-0">
 
   <!-- =====================================================================
-       HEADER MINIMALE WHITE-LABEL IN CIMA ALLO SCHERMO
+       HEADER
        ===================================================================== -->
-  <header class="fixed top-3.5 left-0 right-0 z-50 px-4 sm:px-10 py-1 pointer-events-none">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <div class="pointer-events-auto bg-[#FAF8F5]/90 backdrop-blur-md px-4 py-2 rounded-full border border-[#18181B]/15 shadow-sm flex items-center gap-2">
-        <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#18181B]">IL TUO CENTRO</span>
-        <span class="text-[10px] uppercase tracking-[0.2em] text-[#3F3F46] font-bold hidden sm:inline">Estetica Avanzata</span>
-      </div>
-      <a 
-        href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20richiedere%20una%20consulenza%20estetica%20riservata%20presso%20IL%20TUO%20CENTRO."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="pointer-events-auto bg-[#18181B]/95 backdrop-blur-md hover:bg-[#18181B] text-white px-4 py-2 rounded-full text-xs font-semibold flex items-center gap-2 shadow-md transition active:scale-95"
-      >
-        <i class="fa-brands fa-whatsapp text-waBright text-sm"></i>
-        <span>Canale Riservato</span>
+  <header class="fixed top-0 left-0 right-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-obsidian/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 shrink-0 rounded-full bg-obsidian text-champagne flex items-center justify-center font-serif text-lg font-bold">AR</span>
+        <span class="min-w-0">
+          <span class="block font-serif text-base sm:text-lg font-bold leading-tight text-obsidian truncate">Dott.ssa Alessandra Ruggiero</span>
+          <span class="block text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-graphite font-bold truncate">Medicina Estetica e Dermatologia</span>
+        </span>
       </a>
-    </div>
-  </header>
 
-  <!-- =====================================================================
-       SEZIONE 1: HERO SCROLLYTELLING VERTICALE PURO (220vh, ZERO FRECCE)
-       ===================================================================== -->
-  <section id="scrolly-hero" class="relative h-[220vh] w-full">
-    <div class="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden">
-      
-      <!-- Titolo Introduttivo Superiore -->
-      <div id="hero-intro-header" class="hero-overlay-text text-center px-4 mb-5 z-20 max-w-2xl mt-12 sm:mt-8">
-        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#3F3F46] font-bold mb-2">
-          Estetica Rigenerativa & Rimodellamento
-        </p>
-        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold text-[#18181B] leading-[1.08]">
-          Dalle prime rughe alla luce, <br><span class="italic font-semibold text-[#3F3F46]">già dalla prima seduta.</span>
-        </h1>
-      </div>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-graphite">
+        <a href="#dottoressa" class="hover:text-obsidian transition">La Dottoressa</a>
+        <a href="#servizi" class="hover:text-obsidian transition">Servizi</a>
+        <a href="#recensioni" class="hover:text-obsidian transition">Recensioni</a>
+        <a href="#info" class="hover:text-obsidian transition">Info</a>
+        <a href="#contatti" class="hover:text-obsidian transition">Contatti</a>
+      </nav>
 
-      <!-- Cornice Dinamica Prima/Dopo controllata al 100% dallo scroll verso il basso -->
-      <div 
-        id="hero-frame" 
-        class="hero-frame relative w-[88vw] sm:w-[70vw] md:w-[58vw] h-[50vh] sm:h-[56vh] rounded-[2rem] overflow-hidden shadow-2xl border border-champagne/60 z-10 select-none bg-[#18181B]"
-      >
-        <!-- LAYER BASE: PRIMA -->
-        <div class="absolute inset-0 w-full h-full overflow-hidden">
-          <img 
-            id="before-img"
-            src="img/prima.png" 
-            onerror="this.src='https://placehold.co/1200x900/27272A/A1A1AA?text=PRIMA+%C2%B7+Segni+di+stanchezza+e+prime+rughe'"
-            alt="Primo piano stretto del solo volto di una donna adulta con segni di stanchezza, prime rughe d'espressione e pelle non levigata" 
-            class="hero-img w-full h-full object-cover object-[50%_22%] scale-[1.28] filter contrast-[1.18] saturate-[0.68] brightness-[0.88]"
-          />
-          <div class="absolute inset-0 bg-slate-950/20"></div>
-          
-          <!-- Etichetta PRIMA ad altissimo contrasto -->
-          <div id="badge-before" class="absolute top-4 left-4 sm:top-6 sm:left-6 z-20 bg-[#FAF8F5]/95 backdrop-blur-md border border-[#18181B]/20 text-[#18181B] px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wide shadow-md transition-opacity duration-200">
-            Prima della seduta
-          </div>
-        </div>
-
-        <!-- LAYER SUPERIORE: DOPO 1ª SEDUTA (Volto completamente libero in alto) -->
-        <div id="after-layer" class="absolute inset-0 w-full h-full z-10 overflow-hidden">
-          <img 
-            id="after-img"
-            src="img/dopo.png" 
-            onerror="this.src='https://placehold.co/1200x900/F3EFEA/C5A059?text=DOPO+1a+SEDUTA+%C2%B7+Viso+disteso+e+luminoso'"
-            alt="Primo piano del volto luminoso, disteso e tonico dopo la prima seduta" 
-            class="hero-img w-full h-full object-cover object-[50%_18%] scale-[1.16] brightness-[1.06] saturate-[1.12] contrast-[1.03]"
-          />
-        </div>
-
-        <!-- SOTTILE LAMA DI LUCE ORO CHAMPAGNE (Elemento grafico non testuale) -->
-        <div 
-          id="split-line" 
-          class="absolute top-0 bottom-0 w-[2px] bg-[#C5A059] shadow-[0_0_20px_rgba(197,160,89,1)] z-30 pointer-events-none"
-        ></div>
-
-        <!-- Gradiente basso -->
-        <div class="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#18181B]/95 via-[#18181B]/60 to-transparent z-20 pointer-events-none"></div>
-
-        <!-- CONTENUTO E METRICHE COMPATTATI IN BASSO -->
-        <div 
-          id="hero-expanded-content" 
-          class="absolute inset-x-0 bottom-0 z-30 flex flex-col justify-end px-5 pb-8 pt-6 sm:p-12 md:p-14 max-w-5xl mx-auto opacity-0 translate-y-8 pointer-events-none"
-        >
-          <!-- Etichetta DOPO 1ª SEDUTA posizionata in basso sopra le pillole dati -->
-          <div class="mb-2">
-            <span class="inline-flex items-center gap-1.5 bg-[#18181B]/90 backdrop-blur-md border border-champagne/60 text-white px-3.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] shadow-md">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#25D366]"></span>
-              <span>Dopo 1ª seduta</span>
-            </span>
-          </div>
-
-          <!-- Pillole Dati ad altissimo contrasto -->
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 mb-2.5">
-            <span class="bg-[#18181B]/90 backdrop-blur-md border border-champagne/60 text-white px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wide flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#25D366]"></span>
-              <span>+68% Luminosità</span>
-            </span>
-            <span class="bg-[#18181B]/90 backdrop-blur-md border border-white/25 text-white px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wide">
-              Effetto Lifting Immediato
-            </span>
-          </div>
-
-          <h2 class="font-serif text-2xl sm:text-4xl md:text-5xl text-white font-semibold leading-[1.12] max-w-xl mb-2">
-            Pelle distesa e compatta, prenotazione in 1-Tap.
-          </h2>
-          <p class="text-[#E4E4E7] text-xs sm:text-sm max-w-lg mb-4 leading-relaxed line-clamp-2 sm:line-clamp-none">
-            Zero moduli infiniti o telefonate a vuoto. Seleziona il tuo obiettivo e ricevi subito disponibilità su WhatsApp.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-2.5 pointer-events-auto">
-            <a 
-              href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20una%20consulenza%20estetica%20presso%20IL%20TUO%20CENTRO."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="bg-waGreen hover:bg-[#0e7266] text-white px-5 py-3.5 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-xl transition active:scale-95"
-            >
-              <i class="fa-brands fa-whatsapp text-lg text-waBright"></i>
-              <span>Prenota Consulenza su WhatsApp (1-Tap)</span>
-            </a>
-            <a 
-              href="#protocolli"
-              class="hidden sm:inline-flex items-center justify-center bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 px-5 py-3.5 rounded-2xl font-medium text-sm text-center transition"
-            >
-              Esplora i Protocolli
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- INDICATORE SCORRIMENTO -->
-      <div id="scroll-indicator" class="mt-6 flex flex-col items-center gap-2.5 z-20 transition-opacity duration-300">
-        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#18181B] font-bold">
-          SCORRI VERSO IL BASSO PER RIVELARE IL RISULTATO
-        </span>
-        <div class="w-48 sm:w-56 h-[2px] bg-[#18181B]/20 rounded-full overflow-hidden relative">
-          <div class="w-2/5 h-full bg-gradient-to-r from-transparent via-[#C5A059] to-transparent animate-shimmer-line"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SEZIONE 2: PROTOCOLLI AD ALTA PRECISIONE (3 CARD CON 1-TAP WHATSAPP)
-       ===================================================================== -->
-  <section id="protocolli" class="py-16 sm:py-24 px-5 sm:px-10 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-      <span class="text-xs uppercase tracking-[0.25em] text-[#3F3F46] font-bold">Eccellenza Clinica</span>
-      <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-[#18181B] mt-2 mb-4">
-        Protocolli ad Alta Precisione
-      </h2>
-      <p class="text-[#3F3F46] text-sm sm:text-base leading-relaxed">
-        Ogni trattamento inizia con una valutazione diagnostica personalizzata. Tocca il protocollo di tuo interesse per aprire subito la chat riservata con messaggio già pronto.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-      
-      <!-- CARD 1: Biorivitalizzazione Avanzata -->
-      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#18181B]/10 hover:border-champagne transition-all flex flex-col justify-between group">
-        <div>
-          <div class="relative h-48 rounded-2xl overflow-hidden mb-6 bg-alabaster">
-            <img 
-              src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80" 
-              onerror="this.src='https://placehold.co/600x400/F3EFEA/18181B?text=Biorivitalizzazione+Avanzata'"
-              alt="Biorivitalizzazione Avanzata" 
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 left-3 bg-[#18181B]/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">
-              Rigenerazione Cellulare
-            </span>
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-[#18181B] mb-2">
-            Biorivitalizzazione Avanzata
-          </h3>
-          <p class="text-[#3F3F46] text-sm leading-relaxed mb-6">
-            Complesso bio-attivo di acido ialuronico puro e peptidi biomimetici per distendere le rughe sottili e restituire compattezza e luminosità senza alterare i lineamenti.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-champagne/40">
-          <div class="flex items-center justify-between text-xs text-[#3F3F46] mb-4">
-            <span><i class="fa-regular fa-clock text-[#18181B] mr-1"></i> 35 min • Zero recupero</span>
-            <span class="font-bold text-[#18181B]">Da € 180</span>
-          </div>
-          <a 
-            href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20informazioni%20e%20disponibilit%C3%A0%20per%20il%20protocollo%20di%20Biorivitalizzazione%20Avanzata%20presso%20IL%20TUO%20CENTRO."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full bg-waGreen hover:bg-[#0e7266] text-white py-3.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95"
-          >
-            <i class="fa-brands fa-whatsapp text-base text-waBright"></i>
-            <span>Prenota Consulenza su WhatsApp (1-Tap)</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- CARD 2: Laser Medicale di Precisione -->
-      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#18181B]/10 hover:border-champagne transition-all flex flex-col justify-between group">
-        <div>
-          <div class="relative h-48 rounded-2xl overflow-hidden mb-6 bg-alabaster">
-            <img 
-              src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" 
-              onerror="this.src='https://placehold.co/600x400/F3EFEA/18181B?text=Laser+Medicale+di+Precisione'"
-              alt="Laser Medicale di Precisione" 
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 left-3 bg-[#18181B]/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">
-              Texture & Uniformità
-            </span>
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-[#18181B] mb-2">
-            Laser Medicale di Precisione
-          </h3>
-          <p class="text-[#3F3F46] text-sm leading-relaxed mb-6">
-            Resurfacing delicato non ablativo per levigare la grana irregolare della pelle, attenuare discromie e stimolare nuovo collagene endogeno.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-champagne/40">
-          <div class="flex items-center justify-between text-xs text-[#3F3F46] mb-4">
-            <span><i class="fa-regular fa-clock text-[#18181B] mr-1"></i> 40 min • Check-up incluso</span>
-            <span class="font-bold text-[#18181B]">Da € 240</span>
-          </div>
-          <a 
-            href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20una%20valutazione%20per%20il%20trattamento%20Laser%20Medicale%20di%20Precisione%20presso%20IL%20TUO%20CENTRO."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full bg-waGreen hover:bg-[#0e7266] text-white py-3.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95"
-          >
-            <i class="fa-brands fa-whatsapp text-base text-waBright"></i>
-            <span>Prenota Consulenza su WhatsApp (1-Tap)</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- CARD 3: Rimodellamento Non Invasivo -->
-      <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-[#18181B]/10 hover:border-champagne transition-all flex flex-col justify-between group">
-        <div>
-          <div class="relative h-48 rounded-2xl overflow-hidden mb-6 bg-alabaster">
-            <img 
-              src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" 
-              onerror="this.src='https://placehold.co/600x400/F3EFEA/18181B?text=Rimodellamento+Non+Invasivo'"
-              alt="Rimodellamento Non Invasivo" 
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute top-3 left-3 bg-[#18181B]/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">
-              Lifting & Silhouette
-            </span>
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-[#18181B] mb-2">
-            Rimodellamento Non Invasivo
-          </h3>
-          <p class="text-[#3F3F46] text-sm leading-relaxed mb-6">
-            Sinergia di radiofrequenza multipolare e stimolazione profonda per ridefinire l'ovale del viso e tonificare i tessuti corporei senza bisturi.
-          </p>
-        </div>
-
-        <div class="pt-4 border-t border-champagne/40">
-          <div class="flex items-center justify-between text-xs text-[#3F3F46] mb-4">
-            <span><i class="fa-regular fa-clock text-[#18181B] mr-1"></i> 45 min • Effetto lifting</span>
-            <span class="font-bold text-[#18181B]">Da € 290</span>
-          </div>
-          <a 
-            href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20fissare%20una%20consulenza%20riservata%20per%20il%20Rimodellamento%20Non%20Invasivo%20presso%20IL%20TUO%20CENTRO."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full bg-waGreen hover:bg-[#0e7266] text-white py-3.5 px-4 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95"
-          >
-            <i class="fa-brands fa-whatsapp text-base text-waBright"></i>
-            <span>Prenota Consulenza su WhatsApp (1-Tap)</span>
-          </a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- =====================================================================
-       SEZIONE 3: SELETTORE INTERATTIVO RAPIDO (3 SECONDI -> 1-TAP WHATSAPP)
-       ===================================================================== -->
-  <section class="py-14 sm:py-20 px-5 sm:px-10">
-    <div class="max-w-4xl mx-auto bg-[#18181B] text-white rounded-[2.25rem] p-6 sm:p-12 shadow-2xl border border-champagne/50 relative overflow-hidden">
-      
-      <!-- Bagliore decorativo oro champagne (solo grafico) -->
-      <div class="absolute -top-24 -right-24 w-64 h-64 bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="relative z-10">
-        <span class="inline-flex items-center gap-2 bg-white/10 border border-champagne/50 text-white text-[11px] uppercase tracking-[0.2em] font-bold px-3.5 py-1.5 rounded-full mb-4">
-          <span class="w-1.5 h-1.5 rounded-full bg-waBright"></span>
-          <span>Accesso Diretto Senza Attese</span>
-        </span>
-        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-white leading-tight mb-3">
-          Scegli il tuo obiettivo e avvia la chat riservata in 3 secondi
-        </h2>
-        <p class="text-[#E4E4E7] text-sm sm:text-base mb-8 max-w-2xl">
-          Seleziona l'area su cui desideri intervenire: il sistema prepara istantaneamente il messaggio per la reception su WhatsApp senza moduli da compilare.
-        </p>
-
-        <!-- 4 Obiettivi Cliccabili ad altissimo contrasto -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8" id="goal-selector">
-          <button 
-            type="button"
-            onclick="selectGoal(this, 'Buongiorno, vorrei prenotare una consulenza per distendere le prime rughe e ridare luminosità al viso con Biorivitalizzazione Avanzata presso IL TUO CENTRO.')"
-            class="goal-btn active text-left p-4 rounded-2xl border border-champagne bg-white/15 transition flex items-center justify-between cursor-pointer"
-          >
-            <div>
-              <span class="block text-xs text-white uppercase tracking-wider font-bold">Viso & Prime Rughe</span>
-              <span class="font-semibold text-sm sm:text-base text-white">Biorivitalizzazione Avanzata</span>
-            </div>
-            <i class="fa-solid fa-check-circle text-waBright text-lg"></i>
-          </button>
-
-          <button 
-            type="button"
-            onclick="selectGoal(this, 'Buongiorno, vorrei valutare un protocollo Laser Medicale di Precisione per levigare la grana della pelle e trattare discromie presso IL TUO CENTRO.')"
-            class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between cursor-pointer"
-          >
-            <div>
-              <span class="block text-xs text-[#E4E4E7] uppercase tracking-wider font-semibold">Texture & Uniformità</span>
-              <span class="font-semibold text-sm sm:text-base text-white">Laser Medicale di Precisione</span>
-            </div>
-            <i class="fa-regular fa-circle text-white/40 text-lg"></i>
-          </button>
-
-          <button 
-            type="button"
-            onclick="selectGoal(this, 'Buongiorno, sono interessata a una valutazione per il Rimodellamento Non Invasivo dell’ovale e dei tessuti presso IL TUO CENTRO.')"
-            class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between cursor-pointer"
-          >
-            <div>
-              <span class="block text-xs text-[#E4E4E7] uppercase tracking-wider font-semibold">Tono & Contorno Viso</span>
-              <span class="font-semibold text-sm sm:text-base text-white">Rimodellamento Non Invasivo</span>
-            </div>
-            <i class="fa-regular fa-circle text-white/40 text-lg"></i>
-          </button>
-
-          <button 
-            type="button"
-            onclick="selectGoal(this, 'Buongiorno, vorrei fissare un check-up estetico diagnostico personalizzato presso IL TUO CENTRO.')"
-            class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between cursor-pointer"
-          >
-            <div>
-              <span class="block text-xs text-[#E4E4E7] uppercase tracking-wider font-semibold">Prima Visita</span>
-              <span class="font-semibold text-sm sm:text-base text-white">Check-up Diagnostico Riservato</span>
-            </div>
-            <i class="fa-regular fa-circle text-white/40 text-lg"></i>
-          </button>
-        </div>
-
-        <!-- Anteprima live del messaggio WhatsApp ad altissimo contrasto -->
-        <div class="bg-white/10 border border-champagne/40 rounded-2xl p-4 sm:p-5 mb-6">
-          <div class="flex items-center justify-between text-xs text-[#E4E4E7] mb-2">
-            <span class="flex items-center gap-1.5 font-medium">
-              <i class="fa-brands fa-whatsapp text-waBright"></i>
-              <span>Anteprima messaggio pronto all'invio:</span>
-            </span>
-            <span class="text-white font-bold uppercase tracking-wider text-[11px]">1-Tap Direct</span>
-          </div>
-          <p id="wa-preview-text" class="text-sm text-white italic bg-[#18181B]/90 p-3.5 rounded-xl border border-white/15 leading-relaxed">
-            "Buongiorno, vorrei prenotare una consulenza per distendere le prime rughe e ridare luminosità al viso con Biorivitalizzazione Avanzata presso IL TUO CENTRO."
-          </p>
-        </div>
-
-        <!-- CTA 1-Tap Principale -->
-        <a 
-          id="wa-dynamic-cta"
-          href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20una%20consulenza%20per%20distendere%20le%20prime%20rughe%20e%20ridare%20luminosit%C3%A0%20al%20viso%20con%20Biorivitalizzazione%20Avanzata%20presso%20IL%20TUO%20CENTRO."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full bg-waBright hover:bg-[#20bd5a] text-[#18181B] font-bold py-4 px-6 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-3 shadow-xl transition active:scale-95"
-        >
-          <i class="fa-brands fa-whatsapp text-2xl"></i>
-          <span>Invia Richiesta su WhatsApp Ora (1-Tap)</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="tel:+393496103844" aria-label="Chiama lo studio" class="hidden sm:flex w-9 h-9 items-center justify-center rounded-full border border-obsidian/15 text-obsidian hover:border-champagne transition">
+          <i class="fa-solid fa-phone text-xs"></i>
+        </a>
+        <a href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20informazioni%20sui%20trattamenti%20e%20sulla%20disponibilit%C3%A0%20di%20un%20appuntamento%20in%20studio%20a%20Verona."
+           target="_blank" rel="noopener noreferrer"
+           class="bg-obsidian hover:bg-graphite text-white pl-3 pr-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-2 transition active:scale-95">
+          <i class="fa-brands fa-whatsapp text-waBright text-base"></i>
+          <span class="hidden sm:inline">WhatsApp</span>
         </a>
       </div>
     </div>
-  </section>
+  </header>
+
+  <main id="top">
+
+    <!-- =====================================================================
+         1. HERO SOBRIO
+         ===================================================================== -->
+    <section class="relative pt-24 sm:pt-28 pb-14 sm:pb-20 px-5 sm:px-8">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-alabaster via-ivory to-ivory pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
+
+        <div>
+          <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] font-bold text-graphite mb-5">
+            <span class="w-8 h-px bg-champagne"></span>
+            Verona · Corso Porta Nuova 3
+          </span>
+
+          <h1 class="font-serif text-[2.1rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-semibold text-obsidian">
+            Medicina estetica e dermatologia,
+            <span class="italic text-graphite">con misura.</span>
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base text-graphite leading-relaxed max-w-xl">
+            La Dott.ssa Alessandra Ruggiero riceve su appuntamento nel suo studio in centro a Verona.
+            Ogni percorso nasce da una valutazione clinica preliminare, dalla cura della pelle e da un
+            approccio personalizzato che unisce dermatologia, medicina estetica e medicina biologica.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20informazioni%20sui%20trattamenti%20e%20sulla%20disponibilit%C3%A0%20di%20un%20appuntamento%20in%20studio%20a%20Verona."
+               target="_blank" rel="noopener noreferrer"
+               class="bg-waGreen hover:bg-[#0e7266] text-white px-6 py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
+              <i class="fa-brands fa-whatsapp text-lg text-waBright"></i>
+              <span>Prenota su WhatsApp</span>
+            </a>
+            <a href="tel:+393496103844"
+               class="bg-white hover:bg-alabaster text-obsidian border border-obsidian/15 px-6 py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 transition">
+              <i class="fa-solid fa-phone text-xs"></i>
+              <span>+39 349 610 3844</span>
+            </a>
+          </div>
+
+          <dl class="mt-9 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-5 border-t border-obsidian/10 pt-6">
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.16em] text-graphite font-bold mb-1">Google Maps</dt>
+              <dd class="font-serif text-xl font-semibold text-obsidian flex items-center gap-1.5">
+                4,7
+                <span class="text-champagne text-xs tracking-tight" aria-hidden="true">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </span>
+              </dd>
+              <dd class="text-[11px] text-graphite mt-0.5">11 recensioni</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] uppercase tracking-[0.16em] text-graphite font-bold mb-1">Orari</dt>
+              <dd class="font-serif text-xl font-semibold text-obsidian">Lun–Ven</dd>
+              <dd class="text-[11px] text-graphite mt-0.5">09:00 – 17:00</dd>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <dt class="text-[10px] uppercase tracking-[0.16em] text-graphite font-bold mb-1">Accesso</dt>
+              <dd class="font-serif text-xl font-semibold text-obsidian">Su appuntamento</dd>
+              <dd class="text-[11px] text-graphite mt-0.5">Prenotazione consigliata</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="relative">
+          <div class="rounded-[2rem] overflow-hidden shadow-xl border border-champagne/40 bg-alabaster aspect-[4/3] lg:aspect-[4/5]">
+            <img src="hero-studio-verona.png"
+                 alt="Immagine illustrativa: interno luminoso di uno studio medico con orchidea bianca, tavolo in travertino e vista su Verona"
+                 class="w-full h-full object-cover" width="1536" height="1024" loading="eager" />
+          </div>
+          <figcaption class="mt-3 text-[11px] text-graphite/80 text-center">
+            Lo studio in Corso Porta Nuova 3, Verona — immagine illustrativa
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. LA DOTTORESSA
+         ===================================================================== -->
+    <section id="dottoressa" class="py-16 sm:py-24 px-5 sm:px-8 bg-white border-y border-obsidian/5">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-center">
+
+        <figure class="reveal">
+          <div class="rounded-[2rem] overflow-hidden shadow-lg border border-champagne/40 bg-alabaster aspect-[4/5] max-w-sm mx-auto lg:max-w-none">
+            <img src="dottoressa-alessandra-ruggiero.jpeg"
+                 alt="Ritratto della Dott.ssa Alessandra Ruggiero in camice bianco nel suo studio"
+                 class="w-full h-full object-cover object-[50%_18%]" loading="lazy" />
+          </div>
+          <figcaption class="mt-3 text-center text-sm font-serif text-obsidian">Dott.ssa Alessandra Ruggiero</figcaption>
+        </figure>
+
+        <div class="reveal">
+          <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-graphite">La Dottoressa</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-obsidian mt-2 mb-5 leading-tight">
+            Un medico, prima di tutto.
+          </h2>
+          <div class="space-y-4 text-sm sm:text-base text-graphite leading-relaxed">
+            <p>
+              La Dott.ssa Alessandra Ruggiero si occupa di <strong class="text-obsidian font-semibold">medicina estetica e dermatologia</strong>.
+              Nel suo studio a Verona ogni richiesta parte da un ascolto attento e da una valutazione clinica preliminare:
+              è da lì che nasce il percorso, non dal singolo trattamento.
+            </p>
+            <p>
+              L'obiettivo è la cura della pelle e un ringiovanimento naturale, rispettoso dei lineamenti e dell'identità
+              di ogni persona. La medicina estetica viene affiancata, quando utile, da un approccio olistico che considera
+              la persona nel suo insieme — dalla medicina biologica all'omotossicologia.
+            </p>
+            <p>
+              Ogni proposta viene discussa e concordata in visita, con indicazioni chiare su cosa aspettarsi e sui tempi
+              di eventuali controlli.
+            </p>
+          </div>
+
+          <ul class="mt-7 grid sm:grid-cols-2 gap-3 text-sm">
+            <li class="flex items-start gap-3 bg-ivory rounded-2xl border border-obsidian/10 p-4">
+              <i class="fa-solid fa-user-doctor text-champagne mt-0.5"></i>
+              <span class="text-graphite">Valutazione clinica preliminare</span>
+            </li>
+            <li class="flex items-start gap-3 bg-ivory rounded-2xl border border-obsidian/10 p-4">
+              <i class="fa-solid fa-spa text-champagne mt-0.5"></i>
+              <span class="text-graphite">Cura personalizzata della pelle</span>
+            </li>
+            <li class="flex items-start gap-3 bg-ivory rounded-2xl border border-obsidian/10 p-4">
+              <i class="fa-solid fa-leaf text-champagne mt-0.5"></i>
+              <span class="text-graphite">Approccio olistico</span>
+            </li>
+            <li class="flex items-start gap-3 bg-ivory rounded-2xl border border-obsidian/10 p-4">
+              <i class="fa-solid fa-seedling text-champagne mt-0.5"></i>
+              <span class="text-graphite">Ringiovanimento naturale</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SERVIZI (10, senza prezzi)
+         ===================================================================== -->
+    <section id="servizi" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+          <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-graphite">Servizi</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-obsidian mt-2 mb-4">
+            Dieci ambiti di cura
+          </h2>
+          <p class="text-graphite text-sm sm:text-base leading-relaxed">
+            Dermatologia e medicina estetica, insieme a trattamenti di supporto e a un approccio olistico.
+            Ogni servizio viene definito dopo la valutazione clinica in studio.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Dermatologia -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col group">
+            <div class="relative h-44 overflow-hidden bg-alabaster">
+              <img src="servizi-dermatologia.png"
+                   alt="Immagine illustrativa: visita dermatologica in uno studio luminoso"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">Clinica</span>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Dermatologia</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Visita dermatologica e controllo della cute: valutazione clinica di nei e lesioni, indicazioni di
+                prevenzione e monitoraggio nel tempo.
+              </p>
+            </div>
+          </article>
+
+          <!-- Medicina Estetica -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col group">
+            <div class="relative h-44 overflow-hidden bg-alabaster">
+              <img src="servizi-medicina-estetica.png"
+                   alt="Immagine illustrativa: trattamento di medicina estetica in studio"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">Viso</span>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Medicina Estetica</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Percorsi personalizzati per la qualità della pelle e il ringiovanimento naturale, definiti dopo la
+                valutazione clinica preliminare.
+              </p>
+            </div>
+          </article>
+
+          <!-- Filler -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col group">
+            <div class="relative h-44 overflow-hidden bg-alabaster">
+              <img src="servizi-filler.png"
+                   alt="Immagine illustrativa: preparazione di un trattamento con filler in studio"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">Contorni</span>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Filler</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Trattamenti con acido ialuronico per ridefinire i contorni e restituire volume, scelti in base alle
+                caratteristiche del viso e alle esigenze della persona.
+              </p>
+            </div>
+          </article>
+
+          <!-- Botulino -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col group">
+            <div class="relative h-44 overflow-hidden bg-alabaster">
+              <img src="servizi-botulino.png"
+                   alt="Immagine illustrativa: strumenti per un trattamento con tossina botulinica"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur-md text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">Espressione</span>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Botulino</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Trattamento delle rughe d'espressione con tossina botulinica, sempre preceduto da valutazione clinica
+                e da un piano concordato in visita.
+              </p>
+            </div>
+          </article>
+
+          <!-- Vitamine -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-alabaster via-ivory to-champagne/15 flex items-center justify-center border-b border-obsidian/5">
+              <i class="fa-solid fa-capsules text-4xl text-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Vitamine</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Vitamine e principi attivi a supporto del benessere della pelle: indicazione, modalità e tempi
+                vengono definiti in visita.
+              </p>
+            </div>
+          </article>
+
+          <!-- Aminoacidi -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-alabaster via-ivory to-champagne/15 flex items-center justify-center border-b border-obsidian/5">
+              <i class="fa-solid fa-dna text-4xl text-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Aminoacidi</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Aminoacidi come supporto ai percorsi di medicina estetica: la proposta viene valutata caso per caso
+                dopo la valutazione clinica.
+              </p>
+            </div>
+          </article>
+
+          <!-- Carbossiterapia (CO2) -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-alabaster via-ivory to-champagne/15 flex items-center justify-center border-b border-obsidian/5">
+              <i class="fa-solid fa-wind text-4xl text-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Carbossiterapia (CO₂)</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Tecnica che utilizza anidride carbonica medicale per stimolare la microcircolazione; l'indicazione
+                viene valutata in visita.
+              </p>
+            </div>
+          </article>
+
+          <!-- Agopuntura Estetica -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-alabaster via-ivory to-champagne/15 flex items-center justify-center border-b border-obsidian/5">
+              <i class="fa-solid fa-lines-leaning text-4xl text-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Agopuntura Estetica</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Un approccio olistico al viso e al benessere generale, integrato nel percorso di cura e concordato
+                in visita.
+              </p>
+            </div>
+          </article>
+
+          <!-- Omotossicologia -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-alabaster via-ivory to-champagne/15 flex items-center justify-center border-b border-obsidian/5">
+              <i class="fa-solid fa-leaf text-4xl text-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Omotossicologia</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Approccio complementare che affianca la medicina estetica, sempre secondo valutazione medica e
+                indicazione individuale.
+              </p>
+            </div>
+          </article>
+
+          <!-- Medicina Biologica -->
+          <article class="reveal bg-white rounded-3xl overflow-hidden border border-obsidian/10 hover:border-champagne shadow-sm transition flex flex-col">
+            <div class="relative h-44 bg-gradient-to-br from-alabaster via-ivory to-champagne/15 flex items-center justify-center border-b border-obsidian/5">
+              <i class="fa-solid fa-seedling text-4xl text-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="p-6 flex flex-col grow">
+              <h3 class="font-serif text-2xl font-semibold text-obsidian mb-2">Medicina Biologica</h3>
+              <p class="text-sm text-graphite leading-relaxed grow">
+                Uno sguardo d'insieme sulla persona, integrato nel percorso di cura e di prevenzione dello studio.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. RECENSIONI
+         ===================================================================== -->
+    <section id="recensioni" class="py-16 sm:py-24 px-5 sm:px-8 bg-obsidian text-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl mb-12 sm:mb-16">
+          <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-champagne">Recensioni</span>
+          <div class="flex flex-wrap items-end gap-x-5 gap-y-3 mt-3 mb-4">
+            <span class="font-serif text-6xl sm:text-7xl font-semibold leading-none">4,7</span>
+            <div class="pb-1">
+              <div class="text-champagne text-sm tracking-wider mb-1" aria-hidden="true">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <p class="text-xs text-white/70">Media su Google Maps · 11 recensioni</p>
+            </div>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+            Cosa raccontano le pazienti
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- 1 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"Professionista eccellente e donna incredibile. Ho conosciuto più di un medico estetico ma nessuno ha avuto la capacità come la dott.ssa Ruggiero di visualizzare le linee e allo stesso tempo la cura del mio viso."</p>
+            <p class="mt-4 text-xs font-semibold text-white">Silvia Perandin <span class="font-normal text-white/50">· 2 anni fa</span></p>
+          </article>
+
+          <!-- 2 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"Ho avuto il piacere di conoscere la dottoressa Ruggiero oggi , ho voluto regalarmi il filler labbra , ho trovato uno studio accogliente , la professionalità in persona , bravissima , un lavoro eccellente . Sono soddisfatta , risultato stupendo . Lo consiglio a pieni voti ."</p>
+            <p class="mt-4 text-xs font-semibold text-white">Monica Bassotto <span class="font-normal text-white/50">· 3 anni fa</span></p>
+          </article>
+
+          <!-- 3 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">Recensione a 5 stelle su Google Maps</p>
+            <p class="mt-3 text-xs text-white/60 italic border-l border-champagne/50 pl-3">Risposta del proprietario: "Grazie."</p>
+            <p class="mt-4 text-xs font-semibold text-white">Patrizia Zoia <span class="font-normal text-white/50">· 4 anni fa</span></p>
+          </article>
+
+          <!-- 4 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"Consiglio vivamente la dottoressa: assolutamente disponibile e gentile, oltre che molto preparata e onesta..!"</p>
+            <p class="mt-4 text-xs font-semibold text-white">Brudi 89 <span class="font-normal text-white/50">· 4 anni fa</span></p>
+          </article>
+
+          <!-- 5 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"professionale, onesta, mi sono trovata molto bene! consigliatissima!"</p>
+            <p class="mt-4 text-xs font-semibold text-white">margherita persello <span class="font-normal text-white/50">· 5 anni fa</span></p>
+          </article>
+
+          <!-- 6 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">Recensione a 5 stelle su Google Maps</p>
+            <p class="mt-3 text-xs text-white/60 italic border-l border-champagne/50 pl-3">Risposta del proprietario: "Grazie Cara Alessandra . Spero che stai bene e sempre a disposizione per qualunque evenienza."</p>
+            <p class="mt-4 text-xs font-semibold text-white">Alessandra Brogna <span class="font-normal text-white/50">· 6 anni fa</span></p>
+          </article>
+
+          <!-- 7 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"È stata una fortuna conoscerla! L´ho contatta per delle macchie sul viso che ha saputo curare in maniera eccellente e in brevissimo tempo. Competenza, disponibilità e professionalità oltre che sensibilità e umanità sono le caratteristiche che la contraddistinguono dai suoi colleghi. Sa instaurare un rapporto di fiducia con il paziente. Successivamente mi sono affidata a lei per altri trattamenti medici ed estetici e i risultati sono stati ottimi."</p>
+            <p class="mt-4 text-xs font-semibold text-white">Greta Righetti <span class="font-normal text-white/50">· 6 anni fa</span></p>
+          </article>
+
+          <!-- 8 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"Ve la consiglio vivamente, la definirei &quot; la maga per eccellenza &quot;dell estetica, ho provato tutto,dalla meso alle punturine in viso. Le sue mani sembrano nate per questo lavoro. Per non parlare della simpatia e professionalità. .."</p>
+            <p class="mt-4 text-xs font-semibold text-white">floriana d'onofrio <span class="font-normal text-white/50">· 8 anni fa</span></p>
+          </article>
+
+          <!-- 9 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"Cordialità, gentilezza e professionalità sono i punti di forza che La distinguono dagli altri. Dopo diverse visite fatte con altri dermatologi ( senza quasi mai riscontrare ne la professionalità dovuta ne la fiducia che un paziente cerca quando si rivolge ad un professionista ) mi sono rivolto alla dott.ssa Alessandra Ruggiero dopo aver letto diverse recensioni positive su internet riguardante il suo operato. Non fidandomi molto dopo le esperienze precedenti, lo contattata per fissare un appuntamento e conoscerLa di persona. Da subito ho capito che era finalmente quella che poteva aiutarmi e alla quale mi sarei affidato fidandomi senza timore. Bene, già a distanza di pochi giorni dagli interventi, i risultati sono più che notevoli. Dottorella La ringrazio per avermi eliminato definitivamente gli imbarazzi che ho avuto per tanto tempo a causa delle mie imperfezioni. Tornerò sicuramente per un controllo futuro. La consiglio a chiunque A+++++++++++++++++++++"</p>
+            <p class="mt-4 text-xs font-semibold text-white">Fabio Fera <span class="font-normal text-white/50">· 9 anni fa</span></p>
+          </article>
+
+          <!-- 10 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"La Dottoressa Ruggiero è una professionista di altissimo livello. Competente, preparata, paziente e disponibile all'ascolto attento del paziente e delle sue necessità. Visite mediche svolte senza fretta e nel completo interesse di chi si rivolge a Lei. Consigliatissima!!!"</p>
+            <p class="mt-4 text-xs font-semibold text-white">Francesca Cecchini <span class="font-normal text-white/50">· 9 anni fa</span></p>
+          </article>
+
+          <!-- 11 -->
+          <article class="reveal bg-white/[0.06] border border-white/10 rounded-3xl p-6 flex flex-col">
+            <div class="text-champagne text-[11px] tracking-wider mb-3" aria-hidden="true">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed grow">"La dott.ssa Alessandra oltre ad essere brava nella medicina estetica è molto comprensiva grazie"</p>
+            <p class="mt-4 text-xs font-semibold text-white">Giordano Bistaffa <span class="font-normal text-white/50">· 9 anni fa</span></p>
+          </article>
+
+        </div>
+
+        <p class="mt-8 text-[11px] text-white/50 leading-relaxed max-w-3xl">
+          Recensioni pubblicate su Google Maps, riportate integralmente. Le esperienze raccontate sono personali:
+          i risultati possono variare da persona a persona.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SELETTORE + CTA WHATSAPP
+         ===================================================================== -->
+    <section id="selettore" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-4xl mx-auto bg-obsidian text-white rounded-[2rem] sm:rounded-[2.25rem] p-6 sm:p-12 shadow-2xl border border-champagne/50 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 bg-white/10 border border-champagne/50 text-white text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-bold px-3.5 py-1.5 rounded-full mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-waBright"></span>
+            <span>Prenotazione rapida</span>
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight mb-3">
+            Di cosa hai bisogno?
+          </h2>
+          <p class="text-white/75 text-sm sm:text-base mb-7 max-w-2xl">
+            Seleziona l'ambito che ti interessa: il messaggio per WhatsApp si aggiorna da solo, pronto da inviare
+            alla Dott.ssa Ruggiero.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-7" id="goal-selector">
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei fissare una prima visita di valutazione in studio a Verona.')"
+              class="goal-btn active text-left p-4 rounded-2xl border border-champagne bg-white/15 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white uppercase tracking-wider font-bold">Primo passo</span>
+                <span class="font-semibold text-sm text-white">Prima visita di valutazione</span>
+              </div>
+              <i class="fa-solid fa-check-circle text-waBright text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni su una visita dermatologica.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Pelle</span>
+                <span class="font-semibold text-sm text-white">Dermatologia</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni su un percorso di medicina estetica.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Viso</span>
+                <span class="font-semibold text-sm text-white">Medicina Estetica</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni sul trattamento filler.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Contorni</span>
+                <span class="font-semibold text-sm text-white">Filler</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni sul trattamento con botulino.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Espressione</span>
+                <span class="font-semibold text-sm text-white">Botulino</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni su vitamine e aminoacidi.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Supporto</span>
+                <span class="font-semibold text-sm text-white">Vitamine e Aminoacidi</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni sulla carbossiterapia (CO₂).')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Microcircolo</span>
+                <span class="font-semibold text-sm text-white">Carbossiterapia (CO₂)</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni sull’agopuntura estetica.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Olistica</span>
+                <span class="font-semibold text-sm text-white">Agopuntura Estetica</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+
+            <button type="button"
+              onclick="selectGoal(this, 'Buongiorno Dott.ssa Ruggiero, vorrei informazioni su omotossicologia e medicina biologica.')"
+              class="goal-btn text-left p-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-[10px] text-white/70 uppercase tracking-wider font-semibold">Benessere</span>
+                <span class="font-semibold text-sm text-white">Omotossicologia e Medicina Biologica</span>
+              </div>
+              <i class="fa-regular fa-circle text-white/40 text-lg shrink-0"></i>
+            </button>
+          </div>
+
+          <div class="bg-white/10 border border-champagne/40 rounded-2xl p-4 sm:p-5 mb-5">
+            <div class="flex items-center justify-between text-[11px] text-white/70 mb-2">
+              <span class="flex items-center gap-1.5 font-medium">
+                <i class="fa-brands fa-whatsapp text-waBright"></i>
+                <span>Anteprima del messaggio</span>
+              </span>
+              <span class="text-white/50 uppercase tracking-wider font-bold">WhatsApp</span>
+            </div>
+            <p id="wa-preview-text" class="text-sm text-white italic bg-obsidian/90 p-3.5 rounded-xl border border-white/15 leading-relaxed">"Buongiorno Dott.ssa Ruggiero, vorrei fissare una prima visita di valutazione in studio a Verona."</p>
+          </div>
+
+          <a id="wa-dynamic-cta"
+             href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20fissare%20una%20prima%20visita%20di%20valutazione%20in%20studio%20a%20Verona."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full bg-waBright hover:bg-[#20bd5a] text-obsidian font-bold py-4 px-6 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-3 shadow-xl transition active:scale-95">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span>Invia il messaggio su WhatsApp</span>
+          </a>
+
+          <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-white/60">
+            <a href="tel:+393496103844" class="flex items-center gap-2 hover:text-white transition">
+              <i class="fa-solid fa-phone"></i> Oppure chiama: +39 349 610 3844
+            </a>
+          </div>
+
+          <p class="mt-5 text-[11px] text-white/50 leading-relaxed border-t border-white/10 pt-4">
+            Le informazioni presenti in questa pagina non sostituiscono la visita medica. I risultati possono variare
+            da persona a persona.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INFO PRATICHE E ACCESSIBILITÀ
+         ===================================================================== -->
+    <section id="info" class="py-16 sm:py-24 px-5 sm:px-8 bg-white border-y border-obsidian/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl mb-10 sm:mb-14">
+          <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-graphite">Info pratiche</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-obsidian mt-2 mb-4 leading-tight">
+            Orari, accessibilità, accoglienza
+          </h2>
+          <p class="text-graphite text-sm sm:text-base leading-relaxed">
+            Tutto quello che serve sapere prima di venire in studio, in Corso Porta Nuova 3 a Verona.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <div class="reveal bg-ivory rounded-3xl border border-obsidian/10 p-6">
+            <h3 class="font-serif text-2xl font-semibold text-obsidian mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-wheelchair-move text-champagne text-lg" aria-hidden="true"></i>
+              Accessibilità
+            </h3>
+            <ul class="space-y-3 text-sm text-graphite">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Ingresso accessibile in sedia a rotelle</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Bagno accessibile in sedia a rotelle</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Parcheggio accessibile in sedia a rotelle</span></li>
+            </ul>
+          </div>
+
+          <div class="reveal bg-ivory rounded-3xl border border-obsidian/10 p-6">
+            <h3 class="font-serif text-2xl font-semibold text-obsidian mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-hand-holding-heart text-champagne text-lg" aria-hidden="true"></i>
+              Servizi e accoglienza
+            </h3>
+            <ul class="space-y-3 text-sm text-graphite">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Bagni gender-neutral</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Toilette</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Sala per allattamento</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Assistenza in altre lingue</span></li>
+            </ul>
+          </div>
+
+          <div class="reveal bg-ivory rounded-3xl border border-obsidian/10 p-6">
+            <h3 class="font-serif text-2xl font-semibold text-obsidian mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check text-champagne text-lg" aria-hidden="true"></i>
+              Pianificazione e pagamenti
+            </h3>
+            <ul class="space-y-3 text-sm text-graphite">
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Si consiglia la prenotazione</span></li>
+              <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-champagne text-xs mt-1"></i><span>Pagamenti con carte di credito, carte di debito e pagamenti mobile NFC</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reveal mt-6 bg-obsidian text-white rounded-3xl p-6 sm:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold mb-2">Orari di apertura</h3>
+            <ul class="text-sm space-y-1.5 max-w-xs">
+              <li class="flex justify-between gap-6 border-b border-white/10 pb-1.5"><span class="text-white/80">Lunedì – Venerdì</span><span class="font-semibold">09:00 – 17:00</span></li>
+              <li class="flex justify-between gap-6 border-b border-white/10 pb-1.5"><span class="text-white/80">Sabato</span><span class="font-semibold">Chiuso</span></li>
+              <li class="flex justify-between gap-6"><span class="text-white/80">Domenica</span><span class="font-semibold">Chiuso</span></li>
+            </ul>
+            <p class="mt-4 text-xs text-white/60 leading-relaxed max-w-md">
+              Si consiglia la prenotazione: il ricevimento avviene su appuntamento.
+            </p>
+          </div>
+          <a href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20informazioni%20sulla%20disponibilit%C3%A0%20di%20un%20appuntamento."
+             target="_blank" rel="noopener noreferrer"
+             class="bg-waGreen hover:bg-[#0e7266] text-white px-6 py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
+            <i class="fa-brands fa-whatsapp text-lg text-waBright"></i>
+            <span>Verifica la disponibilità</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CONTATTI
+         ===================================================================== -->
+    <section id="contatti" class="py-16 sm:py-24 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+        <div class="reveal">
+          <span class="text-[11px] uppercase tracking-[0.22em] font-bold text-graphite">Contatti</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-obsidian mt-2 mb-6 leading-tight">
+            Dove siamo
+          </h2>
+
+          <div class="space-y-5">
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-alabaster flex items-center justify-center"><i class="fa-solid fa-location-dot text-champagne"></i></span>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-graphite mb-1">Indirizzo</p>
+                <p class="text-sm sm:text-base text-obsidian font-semibold">Corso Porta Nuova, 3 — 37121 Verona VR</p>
+                <p class="text-xs text-graphite mt-1">Plus Code: CXQR+3J Verona, Provincia di Verona</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-alabaster flex items-center justify-center"><i class="fa-solid fa-phone text-champagne"></i></span>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-graphite mb-1">Telefono</p>
+                <a href="tel:+393496103844" class="text-sm sm:text-base text-obsidian font-semibold hover:text-champagneDark transition">+39 349 610 3844</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-alabaster flex items-center justify-center"><i class="fa-brands fa-whatsapp text-champagne"></i></span>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-graphite mb-1">WhatsApp</p>
+                <a href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20informazioni%20e%20la%20disponibilit%C3%A0%20di%20un%20appuntamento."
+                   target="_blank" rel="noopener noreferrer"
+                   class="text-sm sm:text-base text-obsidian font-semibold hover:text-champagneDark transition">Scrivi alla Dott.ssa Ruggiero</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 shrink-0 rounded-full bg-alabaster flex items-center justify-center"><i class="fa-regular fa-clock text-champagne"></i></span>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-graphite mb-1">Orari</p>
+                <p class="text-sm sm:text-base text-obsidian font-semibold">Lun–Ven 09:00 – 17:00</p>
+                <p class="text-xs text-graphite mt-1">Sabato e Domenica chiuso · ricevimento su appuntamento</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20prenotare%20un%20appuntamento%20in%20studio%20a%20Verona."
+               target="_blank" rel="noopener noreferrer"
+               class="bg-waGreen hover:bg-[#0e7266] text-white px-6 py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
+              <i class="fa-brands fa-whatsapp text-lg text-waBright"></i>
+              <span>Prenota su WhatsApp</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Corso+Porta+Nuova+3+37121+Verona"
+               target="_blank" rel="noopener noreferrer"
+               class="bg-white hover:bg-alabaster text-obsidian border border-obsidian/15 px-6 py-3.5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 transition">
+              <i class="fa-solid fa-map-location-dot text-xs"></i>
+              <span>Apri la mappa</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal bg-alabaster rounded-[2rem] border border-champagne/40 p-6 sm:p-8">
+          <h3 class="font-serif text-2xl font-semibold text-obsidian mb-3">Prima di prenotare</h3>
+          <ul class="space-y-3 text-sm text-graphite">
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-champagne mt-0.5 text-xs"></i><span>Si consiglia la prenotazione: il ricevimento avviene su appuntamento.</span></li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-champagne mt-0.5 text-xs"></i><span>Ogni trattamento è preceduto da una valutazione clinica in studio.</span></li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-champagne mt-0.5 text-xs"></i><span>Pagamenti con carte di credito, carte di debito e pagamenti mobile NFC.</span></li>
+            <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-champagne mt-0.5 text-xs"></i><span>Studio accessibile in sedia a rotelle, con bagno e parcheggio accessibili.</span></li>
+          </ul>
+          <p class="mt-6 text-[11px] text-graphite/80 leading-relaxed border-t border-obsidian/10 pt-4">
+            Le informazioni presenti in questa pagina hanno finalità informative e non sostituiscono la visita medica.
+            I risultati possono variare da persona a persona.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- =====================================================================
-       FOOTER ISTITUZIONALE WHITE-LABEL MINIMALE
+       FOOTER
        ===================================================================== -->
-  <footer class="border-t border-champagne/40 pt-12 pb-28 md:pb-12 px-5 sm:px-10 text-center text-xs text-[#3F3F46] max-w-6xl mx-auto">
-    <p class="font-serif text-lg font-bold text-[#18181B] mb-1">IL TUO CENTRO — ESTETICA AVANZATA</p>
-    <p class="mb-4 font-medium">Ricevimento su appuntamento • Consulenza personalizzata in cabina</p>
-    <p class="text-[11px] text-[#3F3F46]/80">
-      Tutti i protocolli sono preceduti da diagnosi cutanea personalizzata • Trattamenti su appuntamento
-    </p>
+  <footer class="bg-obsidian text-white pt-12 pb-28 md:pb-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <p class="font-serif text-xl font-bold mb-1">Dott.ssa Alessandra Ruggiero</p>
+          <p class="text-xs uppercase tracking-[0.18em] text-white/60 font-bold">Medicina Estetica e Dermatologia</p>
+        </div>
+        <div class="text-sm text-white/70 space-y-1.5">
+          <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-champagne mb-2">Studio</p>
+          <p>Corso Porta Nuova, 3</p>
+          <p>37121 Verona VR</p>
+          <p class="text-white/50 text-xs">Plus Code: CXQR+3J Verona</p>
+        </div>
+        <div class="text-sm text-white/70 space-y-1.5">
+          <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-champagne mb-2">Contatti</p>
+          <a href="tel:+393496103844" class="block hover:text-white transition">+39 349 610 3844</a>
+          <a href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20informazioni%20sui%20trattamenti."
+             target="_blank" rel="noopener noreferrer" class="block hover:text-white transition">WhatsApp</a>
+        </div>
+        <div class="text-sm text-white/70 space-y-1.5">
+          <p class="text-[10px] uppercase tracking-[0.16em] font-bold text-champagne mb-2">Orari</p>
+          <p>Lun–Ven 09:00 – 17:00</p>
+          <p>Sabato e Domenica: Chiuso</p>
+          <p class="text-white/50 text-xs">Su appuntamento</p>
+        </div>
+      </div>
+
+      <div class="pt-6 text-[11px] text-white/50 leading-relaxed space-y-2">
+        <p>
+          Le informazioni presenti in questa pagina hanno finalità informative e non sostituiscono la visita medica.
+          I risultati possono variare da persona a persona. Le immagini di ambienti e strumenti sono illustrative.
+        </p>
+        <p>© <span id="year">2026</span> Dott.ssa Alessandra Ruggiero — Verona. Tutti i diritti riservati.</p>
+      </div>
+    </div>
   </footer>
 
   <!-- =====================================================================
-       BARRA STICKY IN BASSO PER MOBILE (Compare solo dopo la sezione hero)
+       BARRA STICKY MOBILE
        ===================================================================== -->
-  <div 
-    id="mobile-sticky-bar" 
-    class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-ivory/95 backdrop-blur-lg border-t border-obsidian/10 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out opacity-0 pointer-events-none translate-y-full"
-  >
-    <a 
-      id="wa-mobile-sticky"
-      href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20prenotare%20una%20consulenza%20estetica%20presso%20IL%20TUO%20CENTRO."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="w-full bg-waGreen active:bg-[#0e7266] text-white py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg"
-    >
-      <i class="fa-brands fa-whatsapp text-xl text-waBright"></i>
-      <span>Prenota su WhatsApp (1-Tap)</span>
-    </a>
+  <div id="mobile-sticky-bar"
+       class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-ivory/95 backdrop-blur-lg border-t border-obsidian/10 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.08)] transition-all duration-300 ease-out opacity-0 pointer-events-none translate-y-full">
+    <div class="flex items-center gap-2">
+      <a href="tel:+393496103844"
+         class="w-12 h-12 shrink-0 rounded-2xl border border-obsidian/15 bg-white text-obsidian flex items-center justify-center"
+         aria-label="Chiama lo studio">
+        <i class="fa-solid fa-phone text-sm"></i>
+      </a>
+      <a id="wa-mobile-sticky"
+         href="https://wa.me/393496103844?text=Buongiorno%20Dott.ssa%20Ruggiero%2C%20vorrei%20fissare%20una%20prima%20visita%20di%20valutazione%20in%20studio%20a%20Verona."
+         target="_blank" rel="noopener noreferrer"
+         class="grow bg-waGreen active:bg-[#0e7266] text-white py-3.5 px-4 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg">
+        <i class="fa-brands fa-whatsapp text-xl text-waBright"></i>
+        <span>Prenota su WhatsApp</span>
+      </a>
+    </div>
   </div>
 
   <!-- =====================================================================
-       MOTORE JAVASCRIPT: SCROLLYTELLING 60FPS + SELETTORE DINAMICO 1-TAP
+       JAVASCRIPT
        ===================================================================== -->
   <script>
-    // 1. Selettore Obiettivo 3 Secondi -> Aggiorna anteprima e link WhatsApp 1-Tap (Contrasto Massimo)
+    // Selettore -> anteprima e link WhatsApp dinamici
     function selectGoal(btnElement, messageText) {
       try {
         const allBtns = document.querySelectorAll('.goal-btn');
-        allBtns.forEach(btn => {
+        allBtns.forEach(function (btn) {
           btn.classList.remove('active', 'border-champagne', 'bg-white/15');
           btn.classList.add('border-white/20', 'bg-white/5');
           const icon = btn.querySelector('i');
-          if (icon) {
-            icon.className = 'fa-regular fa-circle text-white/40 text-lg';
-          }
+          if (icon) icon.className = 'fa-regular fa-circle text-white/40 text-lg shrink-0';
           const sub = btn.querySelector('span:first-child');
           if (sub) {
             sub.classList.remove('text-white', 'font-bold');
-            sub.classList.add('text-[#E4E4E7]', 'font-semibold');
+            sub.classList.add('text-white/70', 'font-semibold');
           }
         });
 
         btnElement.classList.remove('border-white/20', 'bg-white/5');
         btnElement.classList.add('active', 'border-champagne', 'bg-white/15');
         const activeIcon = btnElement.querySelector('i');
-        if (activeIcon) {
-          activeIcon.className = 'fa-solid fa-check-circle text-waBright text-lg';
-        }
+        if (activeIcon) activeIcon.className = 'fa-solid fa-check-circle text-waBright text-lg shrink-0';
         const activeSub = btnElement.querySelector('span:first-child');
         if (activeSub) {
-          activeSub.classList.remove('text-[#E4E4E7]', 'font-semibold');
+          activeSub.classList.remove('text-white/70', 'font-semibold');
           activeSub.classList.add('text-white', 'font-bold');
         }
 
         const previewEl = document.getElementById('wa-preview-text');
-        if (previewEl) {
-          previewEl.textContent = `"${messageText}"`;
-        }
+        if (previewEl) previewEl.textContent = '"' + messageText + '"';
 
-        const encodedMsg = encodeURIComponent(messageText);
-        const waUrl = `https://wa.me/390000000000?text=${encodedMsg}`;
-        
+        const waUrl = 'https://wa.me/393496103844?text=' + encodeURIComponent(messageText);
+
         const dynamicCta = document.getElementById('wa-dynamic-cta');
         if (dynamicCta) dynamicCta.href = waUrl;
 
         const mobileSticky = document.getElementById('wa-mobile-sticky');
         if (mobileSticky) mobileSticky.href = waUrl;
-
       } catch (err) {
         console.error('Errore aggiornamento selettore WhatsApp:', err);
       }
     }
 
-    // 2. Motore Scrollytelling Prima/Dopo a 60fps + Gestione Barra Sticky Mobile
-    (function initVerticalScrollytelling() {
-      const heroSection = document.getElementById('scrolly-hero');
-      const heroFrame = document.getElementById('hero-frame');
-      const beforeImg = document.getElementById('before-img');
-      const afterImg = document.getElementById('after-img');
-      const afterLayer = document.getElementById('after-layer');
-      const splitLine = document.getElementById('split-line');
-      const badgeBefore = document.getElementById('badge-before');
-      const introHeader = document.getElementById('hero-intro-header');
-      const expandedContent = document.getElementById('hero-expanded-content');
-      const scrollIndicator = document.getElementById('scroll-indicator');
-      const mobileStickyBar = document.getElementById('mobile-sticky-bar');
+    (function init() {
+      // Anno corrente
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      if (!heroSection || !heroFrame || !afterLayer || !splitLine) return;
-
+      // Barra sticky mobile: compare oltre la hero
+      const stickyBar = document.getElementById('mobile-sticky-bar');
+      const hero = document.querySelector('main > section');
       let ticking = false;
 
-      function applyReveal(percent) {
-        const clamped = Math.max(0, Math.min(100, percent));
-        const rightInset = 100 - clamped;
-        afterLayer.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
-        splitLine.style.left = `${clamped}%`;
-        splitLine.style.opacity = (clamped <= 1 || clamped >= 99) ? '0' : '1';
-
-        if (badgeBefore) {
-          badgeBefore.style.opacity = clamped > 82 ? '0' : '1';
-        }
-      }
-
-      function updateScrollAnimation() {
-        const rect = heroSection.getBoundingClientRect();
-        const totalScrollable = heroSection.offsetHeight - window.innerHeight;
-        
-        let progress = -rect.top / totalScrollable;
-        progress = Math.max(0, Math.min(1, progress));
-
-        // Easing cubico fluido
-        const ease = 1 - Math.pow(1 - progress, 3);
-
-        const isMobile = window.innerWidth < 768;
-        const startWidth = isMobile ? 88 : 58;
-        const startHeight = isMobile ? 50 : 56;
-        const startRadius = isMobile ? 28 : 36;
-
-        // Espansione cornice fino a full-screen
-        const currentWidth = startWidth + (100 - startWidth) * ease;
-        const currentHeight = startHeight + (100 - startHeight) * ease;
-        const currentRadius = startRadius * (1 - ease);
-
-        heroFrame.style.width = `${currentWidth}vw`;
-        heroFrame.style.height = `${currentHeight}vh`;
-        heroFrame.style.borderRadius = `${currentRadius}px`;
-
-        // Zoom calibrato sul primo piano del volto (senza mai mostrare bordi esterni)
-        if (beforeImg) {
-          const beforeScale = 1.28 - (0.10 * ease);
-          beforeImg.style.transform = `scale(${beforeScale})`;
-        }
-        if (afterImg) {
-          const afterScale = 1.16 - (0.12 * ease);
-          afterImg.style.transform = `scale(${afterScale})`;
-        }
-
-        // Rivelazione progressiva Prima -> Dopo legata al 100% allo scroll verso il basso
-        applyReveal(progress * 100);
-
-        // Dissolvenza titolo superiore e barra luminosa shimmer
-        if (introHeader) {
-          const introOpacity = Math.max(0, 1 - progress * 3.2);
-          introHeader.style.opacity = introOpacity;
-          introHeader.style.transform = `translateY(${-progress * 40}px)`;
-          introHeader.style.display = introOpacity <= 0.02 ? 'none' : 'block';
-        }
-
-        if (scrollIndicator) {
-          const indOpacity = Math.max(0, 1 - progress * 4.5);
-          scrollIndicator.style.opacity = indOpacity;
-          scrollIndicator.style.display = indOpacity <= 0.02 ? 'none' : 'flex';
-        }
-
-        // Comparsa fluida metriche + CTA oltre il 55% di scroll
-        if (expandedContent) {
-          const revealProgress = Math.max(0, (progress - 0.55) / 0.45);
-          expandedContent.style.opacity = revealProgress;
-          expandedContent.style.transform = `translateY(${(1 - revealProgress) * 26}px)`;
-        }
-
-        // Mostra la barra sticky mobile SOLO dopo aver superato la sezione hero (evita doppia CTA)
-        if (mobileStickyBar) {
-          const pastHero = rect.bottom <= window.innerHeight * 0.85;
-          if (pastHero) {
-            mobileStickyBar.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-full');
-            mobileStickyBar.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      function onScroll() {
+        if (stickyBar && hero) {
+          const past = hero.getBoundingClientRect().bottom <= window.innerHeight * 0.9;
+          if (past) {
+            stickyBar.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-full');
+            stickyBar.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
           } else {
-            mobileStickyBar.classList.add('opacity-0', 'pointer-events-none', 'translate-y-full');
-            mobileStickyBar.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+            stickyBar.classList.add('opacity-0', 'pointer-events-none', 'translate-y-full');
+            stickyBar.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
           }
         }
-
         ticking = false;
       }
 
-      window.addEventListener('scroll', () => {
+      window.addEventListener('scroll', function () {
         if (!ticking) {
-          window.requestAnimationFrame(updateScrollAnimation);
+          window.requestAnimationFrame(onScroll);
           ticking = true;
         }
       }, { passive: true });
+      onScroll();
 
-      window.addEventListener('resize', updateScrollAnimation, { passive: true });
-      
-      // Inizializzazione immediata al caricamento
-      updateScrollAnimation();
+      // Rivelazione in scroll (se il browser non supporta l'observer, tutto resta visibile)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-reveal');
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
     })();
   </script>
 </body>
